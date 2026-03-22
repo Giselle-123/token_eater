@@ -6,15 +6,22 @@
   "additionalProperties": false,
   "required": [
     "topic_id",
+    "topic_title",
     "status",
     "trigger_mode",
     "schedule",
     "authorization",
     "scope",
-    "notebook"
+    "notebook",
+    "execution",
+    "tooling"
   ],
   "properties": {
     "topic_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "topic_title": {
       "type": "string",
       "minLength": 1
     },
@@ -189,6 +196,47 @@
           }
         }
       ]
+    },
+    "execution": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "wait_for_start_signal",
+        "squeeze_threshold_percent"
+      ],
+      "properties": {
+        "wait_for_start_signal": {
+          "type": "boolean"
+        },
+        "squeeze_threshold_percent": {
+          "type": "integer",
+          "const": 5
+        }
+      }
+    },
+    "tooling": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "create_notebook_command",
+        "anything_to_notebooklm_command",
+        "notebooklm_query_command",
+        "token_budget_command"
+      ],
+      "properties": {
+        "create_notebook_command": {
+          "type": "string"
+        },
+        "anything_to_notebooklm_command": {
+          "type": "string"
+        },
+        "notebooklm_query_command": {
+          "type": "string"
+        },
+        "token_budget_command": {
+          "type": "string"
+        }
+      }
     }
   },
   "allOf": [

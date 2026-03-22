@@ -1,5 +1,6 @@
 {
   "topic_id": "TOPIC_ID_TEMPLATE",
+  "topic_title": "TOPIC TITLE",
   "status": "draft",
   "trigger_mode": "manual",
   "schedule": {
@@ -22,5 +23,15 @@
     "mode": "create_new",
     "notebook_id": "",
     "notebook_url": ""
+  },
+  "execution": {
+    "wait_for_start_signal": true,
+    "squeeze_threshold_percent": 5
+  },
+  "tooling": {
+    "create_notebook_command": "",
+    "anything_to_notebooklm_command": "",
+    "notebooklm_query_command": "",
+    "token_budget_command": ""
   }
 }

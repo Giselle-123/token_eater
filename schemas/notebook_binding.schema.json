@@ -39,22 +39,31 @@
   },
   "allOf": [
     {
-      "anyOf": [
-        {
-          "properties": {
-            "notebook_id": {
-              "minLength": 1
-            }
-          }
-        },
-        {
-          "properties": {
-            "notebook_url": {
-              "pattern": "^https?://"
-            }
+      "if": {
+        "properties": {
+          "binding_mode": {
+            "const": "reuse_existing"
           }
         }
-      ]
+      },
+      "then": {
+        "anyOf": [
+          {
+            "properties": {
+              "notebook_id": {
+                "minLength": 1
+              }
+            }
+          },
+          {
+            "properties": {
+              "notebook_url": {
+                "pattern": "^https?://"
+              }
+            }
+          }
+        ]
+      }
     }
   ]
 }

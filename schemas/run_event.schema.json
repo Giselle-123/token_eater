@@ -25,6 +25,7 @@
         "milestone_passed",
         "milestone_failed",
         "notebook_updated",
+        "notebook_queried",
         "budget_squeeze_entered",
         "run_paused",
         "run_stopped",
