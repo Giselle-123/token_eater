@@ -1,0 +1,8 @@
+{
+  "name": "token_eater",
+  "version": "0.1.0",
+  "entrypoint": "SKILL.md",
+  "description": "A controlled long-term learning orchestrator with model budget guardrails, NotebookLM persistence, source limits, and interruptible execution.",
+  "owner": "chenxujie",
+  "status": "draft"
+}

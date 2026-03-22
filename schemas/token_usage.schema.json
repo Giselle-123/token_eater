@@ -1,0 +1,66 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://token-eater.local/schemas/token_usage.schema.json",
+  "title": "Token Usage",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "budget_mode",
+    "model",
+    "token_cap",
+    "remaining_before",
+    "consumed",
+    "remaining_after",
+    "squeeze_mode_triggered"
+  ],
+  "properties": {
+    "budget_mode": {
+      "type": "string",
+      "enum": [
+        "coding_plan",
+        "api"
+      ]
+    },
+    "model": {
+      "type": "string",
+      "minLength": 1
+    },
+    "token_cap": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "remaining_before": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "consumed": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "remaining_after": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "squeeze_mode_triggered": {
+      "type": "boolean"
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "budget_mode": {
+            "const": "coding_plan"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "token_cap": {
+            "maximum": 10000
+          }
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "orchestrator_tools": [
+    "anything-to-notebooklm",
+    "notebooklm-skill",
+    "token_budget_reader"
+  ],
+  "policy": {
+    "explicit_user_authorization_required": true,
+    "model_switching_allowed": false,
+    "scheduled_runs_require_setup_preauthorization": true,
+    "manual_runs_require_per_run_confirmation": true
+  }
+}

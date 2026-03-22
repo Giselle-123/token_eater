@@ -1,0 +1,63 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://token-eater.local/schemas/active_run.schema.json",
+  "title": "Active Run",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "run_id",
+    "status"
+  ],
+  "properties": {
+    "run_id": {
+      "type": "string"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "idle",
+        "running",
+        "reporting",
+        "paused",
+        "stopped_current_run",
+        "terminated"
+      ]
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "idle"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "run_id": {
+            "maxLength": 0
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "not": {
+              "const": "idle"
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "run_id": {
+            "minLength": 1
+          }
+        }
+      }
+    }
+  ]
+}

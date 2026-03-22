@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://token-eater.local/schemas/run_event.schema.json",
+  "title": "Run Event",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "timestamp",
+    "event_type",
+    "details"
+  ],
+  "properties": {
+    "timestamp": {
+      "type": "string",
+      "minLength": 1
+    },
+    "event_type": {
+      "type": "string",
+      "enum": [
+        "run_started",
+        "preflight_passed",
+        "preflight_blocked",
+        "subtask_started",
+        "subtask_completed",
+        "milestone_passed",
+        "milestone_failed",
+        "notebook_updated",
+        "budget_squeeze_entered",
+        "run_paused",
+        "run_stopped",
+        "run_terminated",
+        "report_generated",
+        "report_uploaded",
+        "run_completed"
+      ]
+    },
+    "details": {
+      "type": "object"
+    }
+  }
+}

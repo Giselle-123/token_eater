@@ -1,0 +1,12 @@
+.DS_Store
+
+# Runtime topic instances
+data/topics/*
+!data/topics/README.md
+!data/topics/TOPIC_ID_TEMPLATE/
+!data/topics/TOPIC_ID_TEMPLATE/**
+
+# Common local noise
+.env
+.env.*
+*.log

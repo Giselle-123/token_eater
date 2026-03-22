@@ -1,0 +1,26 @@
+{
+  "topic_id": "TOPIC_ID_TEMPLATE",
+  "status": "draft",
+  "trigger_mode": "manual",
+  "schedule": {
+    "enabled": false,
+    "time": "",
+    "timezone": ""
+  },
+  "authorization": {
+    "budget_mode": "",
+    "model": "",
+    "token_cap": 0,
+    "manual_requires_confirmation": true,
+    "scheduled_is_preauthorized": false
+  },
+  "scope": {
+    "language_focus": "",
+    "content_types": []
+  },
+  "notebook": {
+    "mode": "create_new",
+    "notebook_id": "",
+    "notebook_url": ""
+  }
+}

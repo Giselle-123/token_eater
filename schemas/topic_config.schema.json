@@ -1,0 +1,297 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://token-eater.local/schemas/topic_config.schema.json",
+  "title": "Topic Config",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "topic_id",
+    "status",
+    "trigger_mode",
+    "schedule",
+    "authorization",
+    "scope",
+    "notebook"
+  ],
+  "properties": {
+    "topic_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "draft",
+        "configured",
+        "ready",
+        "running",
+        "blocked",
+        "paused",
+        "stopped_current_run",
+        "terminated",
+        "completed",
+        "exhausted",
+        "reporting"
+      ]
+    },
+    "trigger_mode": {
+      "type": "string",
+      "enum": [
+        "manual",
+        "scheduled"
+      ]
+    },
+    "schedule": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "enabled",
+        "time",
+        "timezone"
+      ],
+      "properties": {
+        "enabled": {
+          "type": "boolean"
+        },
+        "time": {
+          "type": "string",
+          "pattern": "^$|^([01][0-9]|2[0-3]):[0-5][0-9]$"
+        },
+        "timezone": {
+          "type": "string"
+        }
+      }
+    },
+    "authorization": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "budget_mode",
+        "model",
+        "token_cap",
+        "manual_requires_confirmation",
+        "scheduled_is_preauthorized"
+      ],
+      "properties": {
+        "budget_mode": {
+          "type": "string",
+          "enum": [
+            "",
+            "coding_plan",
+            "api"
+          ]
+        },
+        "model": {
+          "type": "string"
+        },
+        "token_cap": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "manual_requires_confirmation": {
+          "type": "boolean"
+        },
+        "scheduled_is_preauthorized": {
+          "type": "boolean"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "budget_mode": {
+                "const": "coding_plan"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "token_cap": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 10000
+              }
+            }
+          }
+        }
+      ]
+    },
+    "scope": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "language_focus",
+        "content_types"
+      ],
+      "properties": {
+        "language_focus": {
+          "type": "string"
+        },
+        "content_types": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        }
+      }
+    },
+    "notebook": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "mode",
+        "notebook_id",
+        "notebook_url"
+      ],
+      "properties": {
+        "mode": {
+          "type": "string",
+          "enum": [
+            "create_new",
+            "reuse_existing"
+          ]
+        },
+        "notebook_id": {
+          "type": "string"
+        },
+        "notebook_url": {
+          "type": "string"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "mode": {
+                "const": "reuse_existing"
+              }
+            }
+          },
+          "then": {
+            "anyOf": [
+              {
+                "properties": {
+                  "notebook_id": {
+                    "minLength": 1
+                  }
+                }
+              },
+              {
+                "properties": {
+                  "notebook_url": {
+                    "pattern": "^https?://"
+                  }
+                }
+              }
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "not": {
+              "const": "draft"
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "authorization": {
+            "properties": {
+              "budget_mode": {
+                "enum": [
+                  "coding_plan",
+                  "api"
+                ]
+              },
+              "model": {
+                "minLength": 1
+              },
+              "token_cap": {
+                "minimum": 1
+              }
+            }
+          },
+          "scope": {
+            "properties": {
+              "language_focus": {
+                "minLength": 1
+              },
+              "content_types": {
+                "minItems": 1
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "trigger_mode": {
+            "const": "manual"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "schedule": {
+            "properties": {
+              "enabled": {
+                "const": false
+              }
+            }
+          },
+          "authorization": {
+            "properties": {
+              "manual_requires_confirmation": {
+                "const": true
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "trigger_mode": {
+            "const": "scheduled"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "schedule": {
+            "properties": {
+              "enabled": {
+                "const": true
+              },
+              "time": {
+                "pattern": "^([01][0-9]|2[0-3]):[0-5][0-9]$"
+              },
+              "timezone": {
+                "minLength": 1
+              }
+            }
+          },
+          "authorization": {
+            "properties": {
+              "scheduled_is_preauthorized": {
+                "const": true
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,60 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://token-eater.local/schemas/notebook_binding.schema.json",
+  "title": "Notebook Binding",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "topic_id",
+    "binding_mode",
+    "notebook_id",
+    "notebook_url",
+    "created_at",
+    "last_verified_at"
+  ],
+  "properties": {
+    "topic_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "binding_mode": {
+      "type": "string",
+      "enum": [
+        "create_new",
+        "reuse_existing"
+      ]
+    },
+    "notebook_id": {
+      "type": "string"
+    },
+    "notebook_url": {
+      "type": "string"
+    },
+    "created_at": {
+      "type": "string"
+    },
+    "last_verified_at": {
+      "type": "string"
+    }
+  },
+  "allOf": [
+    {
+      "anyOf": [
+        {
+          "properties": {
+            "notebook_id": {
+              "minLength": 1
+            }
+          }
+        },
+        {
+          "properties": {
+            "notebook_url": {
+              "pattern": "^https?://"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
